@@ -1,0 +1,37 @@
+modules:
+  confluence:contextMenu:
+    - key: prd-kit-generate-user-story
+      resource: main
+      resolver:
+        function: api-resolver
+      title: Generate user story with PRD Kit
+      render: native
+      description: Generate a user story based on the selected text
+      keyboardShortcut:
+        accelerator: mod+u
+        description: Use cmd+u on Mac and ctrl+u on Windows/Linux.
+  function:
+    - key: api-resolver
+      handler: index.handler
+
+resources:
+    - key: main
+      path: src/frontend/index.tsx
+
+app:
+  runtime:
+    name: nodejs18.x
+  id: ari:cloud:ecosystem::app/52e6c6e8-ff63-49c4-b12a-ba66d51efc47
+
+permissions:
+  scopes:
+    - storage:app
+    - read:page:confluence
+    - read:configuration:confluence
+  external:
+    fetch:
+      backend:
+        - api.anthropic.com
+        - bedrock-runtime.ap-southeast-2.amazonaws.com
+        - bedrock-runtime.us-west-2.amazonaws.com
+        - bedrock-runtime.us-east-1.amazonaws.com
